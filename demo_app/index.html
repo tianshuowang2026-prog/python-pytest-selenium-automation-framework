@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Demo QA Shop</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 760px; margin: 40px auto; }
+    input, button { padding: 8px; margin: 6px 0; }
+    .card { border: 1px solid #ddd; padding: 16px; margin: 12px 0; border-radius: 8px; }
+    .error { color: #b00020; }
+    .success { color: #087f23; }
+  </style>
+</head>
+<body>
+  <h1>Demo QA Shop</h1>
+  <div class="card" id="login-card">
+    <h2>Login</h2>
+    <input id="username" placeholder="Username" /> <br />
+    <input id="password" type="password" placeholder="Password" /> <br />
+    <button id="login-button" onclick="login()">Login</button>
+    <p id="login-message"></p>
+  </div>
+
+  <div class="card" id="search-card">
+    <h2>Search Products</h2>
+    <input id="search-box" placeholder="Search keyword" />
+    <button id="search-button" onclick="searchProducts()">Search</button>
+    <ul id="results"></ul>
+  </div>
+
+  <div class="card" id="feedback-card">
+    <h2>Feedback Form</h2>
+    <input id="email" placeholder="Email" /> <br />
+    <textarea id="feedback" placeholder="Feedback" rows="4" cols="45"></textarea> <br />
+    <button id="submit-feedback" onclick="submitFeedback()">Submit</button>
+    <p id="feedback-message"></p>
+  </div>
+
+  <script>
+    const products = ["robot dog", "robot arm", "sensor kit", "battery pack", "developer board"];
+
+    function login() {
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+      const msg = document.getElementById("login-message");
+      if (username === "student" && password === "Password123") {
+        msg.textContent = "Login successful";
+        msg.className = "success";
+      } else if (!username || !password) {
+        msg.textContent = "Username and password are required";
+        msg.className = "error";
+      } else {
+        msg.textContent = "Invalid username or password";
+        msg.className = "error";
+      }
+    }
+
+    function searchProducts() {
+      const keyword = document.getElementById("search-box").value.toLowerCase();
+      const results = document.getElementById("results");
+      results.innerHTML = "";
+      const matched = products.filter(p => p.includes(keyword));
+      matched.forEach(p => {
+        const li = document.createElement("li");
+        li.textContent = p;
+        results.appendChild(li);
+      });
+      if (matched.length === 0) {
+        const li = document.createElement("li");
+        li.textContent = "No results found";
+        results.appendChild(li);
+      }
+    }
+
+    function submitFeedback() {
+      const email = document.getElementById("email").value;
+      const feedback = document.getElementById("feedback").value;
+      const msg = document.getElementById("feedback-message");
+      if (!email.includes("@")) {
+        msg.textContent = "Please enter a valid email";
+        msg.className = "error";
+      } else if (feedback.length < 5) {
+        msg.textContent = "Feedback is too short";
+        msg.className = "error";
+      } else {
+        msg.textContent = "Feedback submitted";
+        msg.className = "success";
+      }
+    }
+  </script>
+</body>
+</html>

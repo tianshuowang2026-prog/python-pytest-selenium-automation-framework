@@ -1,0 +1,23 @@
+{
+  "info": {
+    "name": "Demo QA Shop API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {"method": "GET", "url": "http://127.0.0.1:8000/api/health"},
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('status code is 200', function () { pm.response.to.have.status(200); });", "pm.test('status is ok', function () { pm.expect(pm.response.json().status).to.eql('ok'); });"]}}]
+    },
+    {
+      "name": "Login Success",
+      "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"username\":\"student\",\"password\":\"Password123\"}"}, "url": "http://127.0.0.1:8000/api/login"},
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('status code is 200', function () { pm.response.to.have.status(200); });", "pm.test('token exists', function () { pm.expect(pm.response.json().token).to.eql('demo-token'); });"]}}]
+    },
+    {
+      "name": "Search Products",
+      "request": {"method": "GET", "url": "http://127.0.0.1:8000/api/products?keyword=robot"},
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('status code is 200', function () { pm.response.to.have.status(200); });", "pm.test('two robot products returned', function () { pm.expect(pm.response.json().count).to.eql(2); });"]}}]
+    }
+  ]
+}
